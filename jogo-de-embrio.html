@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de embriologia</title>
+    <!-- Importando a fonte Poppins do Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            /* Fundo com gradiente atrativo */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: #333;
+        }
+        
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Estilo do Cabeçalho */
+        .header-container {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            margin: 0 0 10px 0;
+            font-weight: 700;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            margin: 0;
+            font-size: 1.1em;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Estilo dos Cartões de Pergunta */
+        .question-card {
+            background: #ffffff;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 400;
+        }
+
+        .option-label:hover {
+            background-color: #e3f2fd;
+            border-color: #90caf9;
+            transform: scale(1.01);
+        }
+
+        .option-label input {
+            margin-right: 15px;
+            transform: scale(1.3);
+            cursor: pointer;
+            accent-color: #764ba2; /* Cor do radio button quando selecionado */
+        }
+
+        /* Botão Verificar */
+        .btn-check {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        .btn-check:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-check:disabled {
+            background: #cbd5e1;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+            color: #64748b;
+        }
+
+        /* Estilo dos Feedbacks */
+        .feedback {
+            margin-top: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: none;
+            font-size: 0.95em;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.correct {
+            display: block;
+            background-color: #ecfdf5;
+            color: #065f46;
+            border-left: 5px solid #10b981;
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background-color: #fef2f2;
+            color: #991b1b;
+            border-left: 5px solid #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="header-container">
+            <h1>Quiz de Embriologia: Formação do Viscerocrânio</h1>
+            <p class="subtitle">Criado por Gabriel</p>
+        </div>
+        
+        <div id="quiz-container"></div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "1. Grande parte do <strong>viscerocrânio</strong>, que compõe o esqueleto da face, deriva de quais estruturas embrionárias principais?",
+                options: [
+                    "Apenas da notocorda e do endoderma faríngeo.",
+                    "Células da crista neural associadas ao mesoderma paraxial.",
+                    "Exclusivamente do ectoderma de revestimento superficial.",
+                    "Células do mesoderma lateral esplâncnico unicamente."
+                ],
+                correct: 1,
+                explanation: "As células da crista neural migram para a região cefálica e, junto ao mesoderma paraxial, formam ossos faciais, cartilagens e tecido conjuntivo."
+            },
+            {
+                question: "2. A <strong>Cartilagem de Meckel</strong> é fundamental na formação da face. Ela está associada a qual arco faríngeo e o que origina?",
+                options: [
+                    "Segundo arco; origina o estribo e o osso hióide.",
+                    "Terceiro arco; origina exclusivamente a mandíbula por ossificação endocondral.",
+                    "Primeiro arco; origina o martelo, a bigorna e o ligamento esfenomandibular.",
+                    "Quarto arco; origina as cartilagens da laringe."
+                ],
+                correct: 2,
+                explanation: "A Cartilagem de Meckel serve como molde do 1º arco e sofre ossificação endocondral parcial para formar esses ossículos da orelha média e o ligamento."
+            },
+            {
+                question: "3. Qual é a principal característica da <strong>Ossificação Intramembranosa</strong>, responsável pela formação de ossos como a maxila, o zigomático e grande parte da mandíbula?",
+                options: [
+                    "Depende da formação prévia de um molde de cartilagem hialina que depois é destruído.",
+                    "Ocorre diretamente no tecido mesenquimal, sem necessidade de um molde cartilaginoso.",
+                    "Ocorre apenas nos ossículos da orelha e parte do osso hióide.",
+                    "É um processo onde ligamentos calcificam e se transformam em ossos faciais."
+                ],
+                correct: 1,
+                explanation: "Na ossificação intramembranosa, as células mesenquimais se diferenciam diretamente em osso (mesênquima &rarr; osso), sem passar pela fase de cartilagem."
+            },
+            {
+                question: "4. Qual estrutura deriva do <strong>segundo arco faríngeo</strong>, associado à Cartilagem de Reichert?",
+                options: [
+                    "Processos maxilar e mandibular da face.",
+                    "Parte inferior do osso hióide apenas.",
+                    "Cartilagens tireoide, cricoide e aritenoide.",
+                    "Estribo, processo estiloide, ligamento estilo-hióideo e parte superior do osso hióide."
+                ],
+                correct: 3,
+                explanation: "A Cartilagem de Reichert do 2º arco origina estas estruturas predominantemente por ossificação endocondral."
+            },
+            {
+                question: "5. Sobre o desenvolvimento do <strong>palato</strong>, como se forma o <strong>palato secundário</strong>?",
+                options: [
+                    "Deriva inteiramente do segmento intermaxilar.",
+                    "Resulta da fusão direta da cartilagem de Meckel com a cartilagem de Reichert.",
+                    "É formado pelas prateleiras palatinas laterais da maxila, que se elevam, aproximam-se e fundem-se na linha média.",
+                    "Desenvolve-se a partir da invaginação das placoides nasais no terceiro arco faríngeo."
+                ],
+                correct: 2,
+                explanation: "As prateleiras palatinas sobem, encontram-se no centro e fundem-se para separar as cavidades oral e nasal."
+            },
+            {
+                question: "6. A <strong>fissura labiopalatina</strong> ocorre devido a uma falha de fusão dos processos maxilares com os processos nasais mediais ou das prateleiras palatinas. Qual é o <strong>momento crítico</strong> em que isso ocorre?",
+                options: [
+                    "Entre a 6ª e a 12ª semanas embrionárias.",
+                    "Durante as primeiras 3 semanas de gestação.",
+                    "Após o 4º mês de gestação.",
+                    "Exclusivamente na 4ª semana embrionária."
+                ],
+                correct: 0,
+                explanation: "Este é o período crítico em que ocorre a intensa aproximação e fusão dos processos faciais e prateleiras palatinas."
+            },
+            {
+                question: "7. A <strong>Síndrome de Treacher-Collins</strong> é uma malformação craniofacial causada por defeitos na migração/proliferação das células da crista neural. Ela compromete principalmente qual arco faríngeo?",
+                options: [
+                    "Terceiro arco faríngeo.",
+                    "Primeiro arco faríngeo.",
+                    "Quarto e sexto arcos.",
+                    "Segundo arco faríngeo isoladamente."
+                ],
+                correct: 1,
+                explanation: "O comprometimento do primeiro arco causa hipoplasia zigomática e mandíbula pequena, características típicas desta síndrome."
+            },
+            {
+                question: "8. O quarto e o sexto arcos faríngeos são fundamentais para o desenvolvimento de quais estruturas vitais para as vias aéreas?",
+                options: [
+                    "Base da língua e tonsilas palatinas.",
+                    "Ossículos da audição e osso hióide inteiramente.",
+                    "Apenas os anéis cartilaginosos da traqueia inferior.",
+                    "Cartilagens da laringe, como a tireoide, cricoide e aritenoide."
+                ],
+                correct: 3,
+                explanation: "Os arcos faríngeos mais caudais (4º e 6º) fundem-se para formar as cartilagens laríngeas que protegem as vias aéreas."
+            },
+            {
+                question: "9. A <strong>Ossificação Endocondral</strong> é um processo vital para várias partes do viscerocrânio. Qual fluxo descreve corretamente esse mecanismo?",
+                options: [
+                    "Mesênquima &rarr; Molde de Cartilagem &rarr; Osso",
+                    "Mesênquima &rarr; Osso (diretamente)",
+                    "Cartilagem &rarr; Mesênquima &rarr; Osso",
+                    "Osso &rarr; Cartilagem &rarr; Remodelamento de Mesênquima"
+                ],
+                correct: 0,
+                explanation: "Diferente da intramembranosa, aqui o mesênquima forma primeiro uma cartilagem hialina, que posteriormente é substituída por osso (ex: ossículos da audição)."
+            },
+            {
+                question: "10. Conforme o caso clínico estudado, uma criança com fissura labiopalatina apresentou falha de fusão entre o <strong>processo maxilar</strong> e qual outra estrutura?",
+                options: [
+                    "Processo nasal lateral.",
+                    "Processo mandibular do lado oposto.",
+                    "Processo nasal medial.",
+                    "Cartilagem de Reichert."
+                ],
+                correct: 2,
+                explanation: "A fissura no lábio primário ocorre frequentemente pela falha na fusão entre o processo maxilar e o processo nasal medial."
+            }
+        ];
+
+        const container = document.getElementById('quiz-container');
+
+        quizData.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+
+            const questionText = document.createElement('div');
+            questionText.className = 'question-text';
+            questionText.innerHTML = q.question;
+            card.appendChild(questionText);
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+
+            q.options.forEach((opt, optIndex) => {
+                const label = document.createElement('label');
+                label.className = 'option-label';
+
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = `question${index}`;
+                input.value = optIndex;
+
+                label.appendChild(input);
+                label.appendChild(document.createTextNode(opt));
+                optionsDiv.appendChild(label);
+            });
+
+            card.appendChild(optionsDiv);
+
+            const btn = document.createElement('button');
+            btn.className = 'btn-check';
+            btn.textContent = 'Verificar Resposta';
+            
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = 'feedback';
+
+            btn.onclick = () => {
+                const selected = document.querySelector(`input[name="question${index}"]:checked`);
+                if (!selected) {
+                    alert("Por favor, selecione uma opção antes de verificar.");
+                    return;
+                }
+
+                const selectedValue = parseInt(selected.value);
+                
+                if (selectedValue === q.correct) {
+                    feedbackDiv.className = 'feedback correct';
+                    feedbackDiv.innerHTML = `<strong>Correto! 🎉</strong><br><br>${q.explanation}`;
+                } else {
+                    feedbackDiv.className = 'feedback incorrect';
+                    feedbackDiv.innerHTML = `<strong>Incorreto. ❌</strong> A resposta certa era: <em>"${q.options[q.correct]}"</em>.<br><br><strong>Explicação:</strong> ${q.explanation}`;
+                }
+                
+                // Desativar opções após responder
+                const inputs = document.querySelectorAll(`input[name="question${index}"]`);
+                inputs.forEach(input => input.disabled = true);
+                btn.disabled = true;
+            };
+
+            card.appendChild(btn);
+            card.appendChild(feedbackDiv);
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
+
+```
